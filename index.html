@@ -11,7 +11,7 @@
 <title>からだ記録</title>
 <style>
 :root{--bg:#eaf5e9;--paper:#fbfff9;--ink:#304137;--muted:#78877b;--line:#dce9dc;--green:#557b65;--pale:#dceedd;--gold:#c49a5b;--rose:#d77b9a;--row:#5b9b82;--squat:#e4a45f;--bridge:#b58acb;--walk:#d9534f}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#edf8ec 0%,#e2f0e2 58%,#f5edf1 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f2;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
 main{max-width:620px;margin:auto;padding:18px 15px calc(90px + env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;margin:7px 3px 18px;position:relative;min-height:78px}header:after{content:none}.eyebrow{font-size:11px;color:var(--green);letter-spacing:.12em}.brand{font-size:24px;font-weight:800;margin:3px 0}.subtitle{font-size:12px;color:var(--muted)}.leaf{display:none}
 nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffefaee;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
@@ -24,10 +24,10 @@ h2{font-size:17px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);line-he
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mini{background:#f8f8f2;border-radius:15px;padding:13px}.mini strong{font-size:22px;color:var(--green);display:block}.mini span{font-size:11px;color:var(--muted)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--pale);color:var(--green);font-weight:700;font-size:13px}.btn.dark{background:var(--green);color:white}.btn.subtle{background:#f1f0e9;color:var(--ink)}.btn.danger{background:#f7ece8;color:#995b4e}
 .monthbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.monthbar strong{font-size:18px}.arrow{border:0;background:#f0f1e9;border-radius:10px;padding:8px 14px;font-size:18px;color:var(--ink)}
-.week,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;font-size:11px;color:var(--muted);padding:5px 0}.day{min-height:43px;border:0;border-radius:11px;background:#f8f8f3;color:var(--ink);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.day.out{opacity:.28}.day.selected{outline:2px solid var(--green);background:var(--pale)}.day.done{font-weight:800;color:#386449}.day.today{box-shadow:inset 0 0 0 1px var(--gold)}.dot{width:9px;height:9px;border-radius:2px;display:inline-block}.dot.back{background:var(--row)}.dot.squat{background:var(--squat)}.dot.hip{background:var(--bridge)}.dot.walk{background:var(--walk)}.daydots{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;max-width:34px;min-height:6px}.legend{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:4px}.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}.home-calendar .day{min-height:35px;font-size:12px}.home-calendar .week div{font-size:10px;padding:2px 0}.task input{accent-color:var(--green)}.task[data-id="row"] input{accent-color:var(--row)}.task[data-id="squat"] input{accent-color:var(--squat)}.task[data-id="bridge"] input{accent-color:var(--bridge)}.task[data-id="walk"] input{accent-color:var(--walk)}
+.week,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;font-size:11px;color:var(--muted);padding:5px 0}.day{min-height:43px;border:0;border-radius:11px;background:#f8f8f3;color:var(--ink);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.day.out{opacity:.28}.day.selected{outline:2px solid var(--green);background:var(--pale)}.day.done{font-weight:800;color:#386449}.day.today{box-shadow:inset 0 0 0 1px var(--gold)}.dot{width:11px;height:11px;border-radius:2px;display:inline-block}.dot.back{background:var(--row)}.dot.squat{background:var(--squat)}.dot.hip{background:var(--bridge)}.dot.walk{background:var(--walk)}.daydots{display:flex;gap:3px;justify-content:center;align-items:center;flex-wrap:wrap;max-width:42px;min-height:12px}.legend{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:4px}.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}.home-calendar .day{min-height:39px;font-size:12px}.home-calendar .week div{font-size:10px;padding:2px 0}.task input{accent-color:var(--green)}.task[data-id="row"] input{accent-color:var(--row)}.task[data-id="squat"] input{accent-color:var(--squat)}.task[data-id="bridge"] input{accent-color:var(--bridge)}.task[data-id="walk"] input{accent-color:var(--walk)}
 .field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input[type=date],input[type=number],textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;color:var(--ink);font-size:16px}
 .records{display:flex;flex-direction:column;gap:8px}.record{display:flex;justify-content:space-between;align-items:center;background:#f8f8f3;padding:11px 12px;border-radius:12px;font-size:13px}.record button{border:0;background:transparent;color:var(--rose);font-size:12px}
-canvas{width:100%;height:150px;display:block}.month-charts{display:grid;grid-template-columns:1fr;gap:12px}.month-chart{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fffefa}.month-chart h3{font-size:13px;margin:0 0 4px;color:var(--ink)}.month-chart canvas{height:145px}.chart-legend{display:flex;gap:14px;font-size:11px;color:var(--muted)}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:var(--green)}.legend-dot.gold{background:var(--gold)}
+canvas{width:100%;height:150px;display:block}.month-charts{display:block}.month-chart{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fffefa}.month-chart canvas{display:block;width:100%;height:230px}.chart-legend{display:flex;gap:14px;font-size:11px;color:var(--muted)}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:var(--green)}.legend-dot.gold{background:#d77b9a}
 .notice{font-size:11px;color:var(--muted);line-height:1.65;margin:12px 3px}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
 @media(min-width:520px){main{padding-top:25px}.day{min-height:52px}}
@@ -45,7 +45,7 @@ canvas{width:100%;height:150px;display:block}.month-charts{display:grid;grid-tem
  <div class="field"><label for="bodyDate">測定日</label><input type="date" id="bodyDate"></div>
  <div class="grid2"><div class="field"><label for="weight">体重（kg）</label><input type="number" id="weight" min="0" max="300" step="0.1" placeholder="例：49.0"></div><div class="field"><label for="waist">ウエスト（cm）</label><input type="number" id="waist" min="0" max="250" step="0.1" placeholder="例：70.0"></div></div>
  <div class="actions"><button class="btn dark" id="saveBody">記録を保存</button><button class="btn subtle" id="clearBody">入力をクリア</button></div></div>
- <div class="card"><h2>からだの変化</h2><div class="chart-legend"><span><i class="legend-dot"></i>体重（kg）</span><span><i class="legend-dot gold"></i>ウエスト（cm）</span></div><div id="bodyCharts" class="month-charts"></div><div id="bodyEmpty" class="empty">直近6か月の測定記録はまだありません。</div></div>
+ <div class="card"><h2>からだの変化</h2><div class="chart-legend"><span><i class="legend-dot"></i>体重（kg）</span><span><i class="legend-dot gold"></i>ウエスト（cm）</span></div><div id="bodyCharts" class="month-charts"><canvas id="sixMonthChart" aria-label="直近6か月の体重とウエストの推移"></canvas></div><div id="bodyEmpty" class="empty">直近6か月の測定記録はまだありません。</div></div>
  <div class="card"><div class="row"><h2>測定履歴</h2><span class="hint">新しい順</span></div><div id="bodyList" class="records"></div></div>
 </section>
 <section id="reportPage" class="page">
@@ -81,40 +81,50 @@ function renderCalendar(){let y=shown.getFullYear(),m=shown.getMonth();$("monthL
 function renderReport(){let e=new Date(reportStart);e.setDate(e.getDate()+6);$("reportWeek").textContent=`${fmt(reportStart)} 〜 ${fmt(e)}`;$("reportProgress").innerHTML=progressHTML(reportStart,e);let y=reportMonth.getFullYear(),m=reportMonth.getMonth(),last=new Date(y,m+1,0).getDate(),s=new Date(y,m,1),end=new Date(y,m,last),ym=`${y}-${pad(m+1)}`;let days=Object.keys(records).filter(k=>k.startsWith(ym)&&dayHas(k)).length;$("reportMonth").textContent=`${y}年${m+1}月`;$("reportDays").textContent=days;$("reportRate").textContent=Math.round(days/last*100)+"%";$("monthProgress").innerHTML=tasks.map(t=>{let n=Object.keys(records).filter(k=>k.startsWith(ym)&&done(k,t.id)).length;return `<div style="margin:12px 0"><div class="progress-head"><b>${t.name}</b><span class="count">${n}日</span></div></div>`}).join("")}
 function renderBody(){let list=Object.entries(bodyRecords).sort((a,b)=>b[0].localeCompare(a[0]));$("bodyList").innerHTML=list.length?"":"<div class='empty'>測定記録がまだありません。</div>";list.forEach(([date,v])=>{let d=document.createElement("div");d.className="record";let left=document.createElement("span");left.textContent=`${date}　${v.weight!=null?v.weight+" kg":"—"}　${v.waist!=null?v.waist+" cm":"—"}`;let del=document.createElement("button");del.textContent="削除";del.onclick=()=>{if(confirm(`${date}の測定記録を削除しますか？`)){delete bodyRecords[date];save();renderBody()}};d.append(left,del);$("bodyList").appendChild(d)});drawChart(list)}
 function drawChart(list){
- const host=$("bodyCharts");host.innerHTML="";
+ const host=$("bodyCharts");
+ host.innerHTML='<canvas id="sixMonthChart" aria-label="直近6か月の体重とウエストの推移"></canvas>';
+ const cv=$("sixMonthChart");
  const now=new Date(), months=[];
  for(let i=5;i>=0;i--) months.push(new Date(now.getFullYear(),now.getMonth()-i,1));
- const all=months.flatMap(m=>Object.entries(bodyRecords).filter(([d])=>d.startsWith(`${m.getFullYear()}-${pad(m.getMonth()+1)}-`)).map(([d,v])=>({date:d,...v})));
- const weights=all.filter(x=>x.weight!=null).map(x=>Number(x.weight));
- const waists=all.filter(x=>x.waist!=null).map(x=>Number(x.waist));
- $("bodyEmpty").style.display=all.length?"none":"block";
- if(!all.length)return;
- const range=(a,padval)=>{if(!a.length)return [0,1];let lo=Math.min(...a),hi=Math.max(...a);if(lo===hi){lo-=padval;hi+=padval}else{lo-=padval;hi+=padval}return [lo,hi]};
- const [wmin,wmax]=range(weights,0.5),[cmin,cmax]=range(waists,1);
- months.forEach(m=>{
-  const ym=`${m.getFullYear()}-${pad(m.getMonth()+1)}`;
-  const entries=Object.entries(bodyRecords).filter(([d])=>d.startsWith(ym)).sort((a,b)=>a[0].localeCompare(b[0]));
-  const panel=document.createElement('div');panel.className='month-chart';
-  const h=document.createElement('h3');h.textContent=`${m.getFullYear()}年${m.getMonth()+1}月`;panel.appendChild(h);
-  const cv=document.createElement('canvas');cv.width=560;cv.height=150;panel.appendChild(cv);host.appendChild(panel);
-  const ctx=cv.getContext('2d'), left=42,right=518,top=15,bottom=112;
-  ctx.clearRect(0,0,560,150);ctx.font='11px sans-serif';ctx.fillStyle='#78877b';ctx.strokeStyle='#e5ece3';ctx.lineWidth=1;
-  for(let j=0;j<3;j++){let y=top+j*(bottom-top)/2;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke()}
-  ctx.fillStyle='#557b65';ctx.fillText(`${wmax.toFixed(1)}kg`,2,top+4);ctx.fillText(`${wmin.toFixed(1)}`,5,bottom+4);
-  ctx.fillStyle='#c49a5b';ctx.fillText(`${cmax.toFixed(1)}cm`,500,top+4);ctx.fillText(`${cmin.toFixed(1)}`,504,bottom+4);
-  ctx.fillStyle='#78877b';ctx.fillText('1日',left-4,136);ctx.fillText('15日',left+(right-left)*14/30-8,136);ctx.fillText('月末',right-20,136);
-  function plot(key,color,min,max){let pts=entries.filter(([d,v])=>v[key]!=null).map(([d,v])=>({day:Number(d.slice(8,10)),value:Number(v[key])}));if(!pts.length)return;
-   ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.5;ctx.beginPath();pts.forEach((p,i)=>{let x=left+(p.day-1)/30*(right-left),y=bottom-(p.value-min)/(max-min)*(bottom-top);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();pts.forEach(p=>{let x=left+(p.day-1)/30*(right-left),y=bottom-(p.value-min)/(max-min)*(bottom-top);ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill()});
-  }
-  plot('weight','#557b65',wmin,wmax);plot('waist','#c49a5b',cmin,cmax);
-  if(!entries.length){ctx.fillStyle='#9aa69a';ctx.fillText('この月の測定記録はありません',175,72)}
- });
+ const start=months[0], end=new Date(now.getFullYear(),now.getMonth()+1,0);
+ const all=Object.entries(bodyRecords)
+  .filter(([d])=>{const x=new Date(d+"T12:00:00");return x>=start && x<=end;})
+  .sort((a,b)=>a[0].localeCompare(b[0]));
+ const weights=all.filter(([,v])=>v.weight!=null).map(([,v])=>Number(v.weight));
+ const waists=all.filter(([,v])=>v.waist!=null).map(([,v])=>Number(v.waist));
+ $("bodyEmpty").style.display=(weights.length||waists.length)?"none":"block";
+ if(!weights.length&&!waists.length)return;
+ const rect=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+ const width=Math.max(320,Math.round(rect.width||560)), height=230;
+ cv.width=width*dpr;cv.height=height*dpr;
+ const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+ const left=48,right=width-48,top=22,bottom=height-42;
+ const range=(a,p)=>{if(!a.length)return [0,1];let lo=Math.min(...a),hi=Math.max(...a);if(lo===hi){lo-=p;hi+=p}else{lo-=p;hi+=p}return [lo,hi]};
+ const [wmin,wmax]=range(weights,.5),[cmin,cmax]=range(waists,1);
+ const xFor=(date)=>{const t=new Date(date+"T12:00:00").getTime(),a=start.getTime(),b=end.getTime();return left+(t-a)/(b-a)*(right-left)};
+ const yFor=(v,min,max)=>bottom-(v-min)/(max-min)*(bottom-top);
+ ctx.font='10px sans-serif';ctx.lineWidth=1;ctx.strokeStyle='#e5ece3';ctx.fillStyle='#78877b';
+ for(let j=0;j<3;j++){const y=top+j*(bottom-top)/2;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke()}
+ ctx.textAlign='right';ctx.fillStyle='#557b65';ctx.fillText(wmax.toFixed(1),left-7,top+4);ctx.fillText(wmin.toFixed(1),left-7,bottom+4);
+ ctx.textAlign='left';ctx.fillStyle='#d77b9a';ctx.fillText(cmax.toFixed(1),right+7,top+4);ctx.fillText(cmin.toFixed(1),right+7,bottom+4);
+ months.forEach((m,i)=>{const x=xFor(`${m.getFullYear()}-${pad(m.getMonth()+1)}-01`);ctx.strokeStyle='#edf1eb';ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();ctx.fillStyle='#78877b';ctx.textAlign=i===0?'left':(i===5?'right':'center');ctx.fillText(`${m.getMonth()+1}月`,x,bottom+20)});
+ function plot(field,color,min,max){
+  const pts=all.filter(([,v])=>v[field]!=null).map(([date,v])=>({date,value:Number(v[field])}));
+  if(!pts.length)return;
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
+  pts.forEach((p,i)=>{const x=xFor(p.date),y=yFor(p.value,min,max);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();
+  pts.forEach(p=>{const x=xFor(p.date),y=yFor(p.value,min,max);ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill()});
+ }
+ plot('weight','#557b65',wmin,wmax);
+ plot('waist','#d77b9a',cmin,cmax);
+ ctx.save();ctx.translate(12,(top+bottom)/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillStyle='#557b65';ctx.fillText('体重 kg',0,0);ctx.restore();
+ ctx.save();ctx.translate(width-10,(top+bottom)/2);ctx.rotate(Math.PI/2);ctx.textAlign='center';ctx.fillStyle='#d77b9a';ctx.fillText('ウエスト cm',0,0);ctx.restore();
 }
 function renderAll(){renderHome();renderReport();renderBody()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.page).classList.add("active");if(b.dataset.page==="bodyPage")renderBody()});
 $("homePrev").onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()-1,1);renderHomeCalendar()};$("homeNext").onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()+1,1);renderHomeCalendar()};
 $("goToday").onclick=()=>{selected=new Date();selected.setHours(12,0,0,0);shown=new Date(selected.getFullYear(),selected.getMonth(),1);renderHomeCalendar();renderSelectedDay()};
-$("prev").onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()-1,1);renderCalendar()};$("next").onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()+1,1);renderCalendar()};
+
 $("weekPrev").onclick=()=>{reportStart.setDate(reportStart.getDate()-7);renderReport()};$("weekNext").onclick=()=>{reportStart.setDate(reportStart.getDate()+7);renderReport()};
 $("reportPrev").onclick=()=>{reportMonth=new Date(reportMonth.getFullYear(),reportMonth.getMonth()-1,1);renderReport()};$("reportNext").onclick=()=>{reportMonth=new Date(reportMonth.getFullYear(),reportMonth.getMonth()+1,1);renderReport()};
 $("bodyDate").value=key(new Date());$("saveBody").onclick=()=>{let d=$("bodyDate").value,w=$("weight").value,wa=$("waist").value;if(!d||(!w&&!wa)){alert("測定日と、体重またはウエストのどちらかを入力してください。");return}bodyRecords[d]={...(w?{weight:Number(w)}:{}),...(wa?{waist:Number(wa)}:{})};save();$("weight").value="";$("waist").value="";renderBody();alert("測定記録を保存しました。")};$("clearBody").onclick=()=>{$("weight").value="";$("waist").value=""};
