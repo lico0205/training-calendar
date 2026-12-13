@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#eaf5e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="からだ記録">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Fitness">
+<link rel="manifest" href="manifest.json?v=6"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=6">
 <title>からだ記録</title>
 <style>
 :root{--bg:#eaf5e9;--paper:#fbfff9;--ink:#304137;--muted:#78877b;--line:#dce9dc;--green:#557b65;--pale:#dceedd;--gold:#c49a5b;--rose:#d77b9a;--row:#5b9b82;--squat:#e4a45f;--bridge:#b58acb;--walk:#d9534f}
@@ -53,16 +53,20 @@ canvas{width:100%;height:150px;display:block}.month-charts{display:block}.month-
  <div class="card"><h2>月間レポート</h2><div class="monthbar"><button class="arrow" id="reportPrev">‹</button><strong id="reportMonth"></strong><button class="arrow" id="reportNext">›</button></div><div class="grid2"><div class="mini"><strong id="reportDays">0</strong><span>トレーニング日数</span></div><div class="mini"><strong id="reportRate">0%</strong><span>月の日数に対する割合</span></div></div><div id="monthProgress" style="margin-top:15px"></div></div>
 </section>
 <p class="notice">記録はこのiPhoneのブラウザ内に保存されます。アプリを入れ替える前や定期的に「バックアップ」を保存してください。ブラウザのWebサイトデータを消去すると記録が失われる場合があります。</p>
-<div class="card"><h2>データ管理</h2><div class="actions"><button class="btn subtle" id="exportBtn">バックアップ</button><button class="btn subtle" id="importBtn">バックアップから復元</button><input id="fileInput" type="file" accept="application/json" hidden></div></div>
+<div class="card"><h2>データ管理</h2><div class="actions"><button class="btn subtle" id="exportBtn">バックアップ</button><label class="btn subtle" id="importBtn" for="fileInput" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">バックアップから復元</label><input id="fileInput" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></div></div>
 </main>
 <nav><button class="active" data-page="home"><span>⌂</span>ホーム</button><button data-page="bodyPage"><span>◉</span>からだ記録</button><button data-page="reportPage"><span>▤</span>レポート</button></nav>
 <script>
 const tasks=[{id:"row",name:"背中のエクササイズ",detail:"15回 × 3セット",goal:3},{id:"squat",name:"スクワット",detail:"15回 × 2セット",goal:3},{id:"bridge",name:"ヒップリフト",detail:"15回 × 2セット",goal:3},{id:"walk",name:"ウォーキング",detail:"50分",goal:5}];
 const KEY="training-calendar-v1",BODYKEY="training-body-v1";
-const backupFallback={"2026-11-01":{"walk":true,"squat":true,"bridge":true},"2026-11-02":{"squat":false,"bridge":false,"walk":true,"row":true},"2026-11-03":{"walk":true},"2026-11-04":{"squat":true,"bridge":true,"walk":true},"2026-11-05":{"walk":true},"2026-11-06":{"walk":true,"row":true}};
+// 2026-12 backup seed: imported records are available immediately on first launch.
+const backupFallback={"2026-11-01":{"walk":true,"squat":true,"bridge":true},"2026-11-02":{"squat":false,"bridge":false,"walk":true,"row":true},"2026-11-03":{"walk":true},"2026-11-04":{"squat":true,"bridge":true,"walk":true},"2026-11-05":{"walk":true},"2026-11-06":{"walk":true,"row":true},"2026-11-09":{"walk":true,"bridge":true},"2026-11-08":{"walk":true,"bridge":true},"2026-11-07":{"walk":true,"row":true,"squat":true,"bridge":true},"2026-11-10":{"squat":true,"bridge":true,"row":true},"2026-11-11":{"squat":true,"bridge":true,"row":true},"2026-11-12":{"walk":true},"2026-11-14":{"walk":true,"squat":true,"bridge":true,"row":true},"2026-11-15":{"walk":true,"squat":true,"bridge":true,"row":true},"2026-11-26":{"walk":true,"bridge":true,"squat":true,"row":true},"2026-11-27":{"walk":true,"squat":true,"bridge":true,"row":true},"2026-11-28":{"walk":true,"row":true,"squat":true,"bridge":true},"2026-11-29":{"squat":true,"bridge":true,"walk":true,"row":true},"2026-11-30":{"walk":true,"squat":true,"bridge":true,"row":true},"2026-12-01":{"walk":true},"2026-12-02":{"bridge":true},"2026-12-03":{"squat":true,"walk":true,"row":true},"2026-12-04":{"squat":true,"bridge":true},"2026-12-06":{"squat":true,"bridge":true},"2026-12-07":{"squat":true,"walk":true,"bridge":true},"2026-12-08":{"walk":true,"row":true,"squat":true,"bridge":true},"2026-12-09":{"walk":true,"bridge":true},"2026-12-11":{"walk":true,"row":true}};
+const bodyFallback={"2026-11-10":{"weight":49,"waist":68}};
 let records={},bodyRecords={};
-try{const raw=localStorage.getItem(KEY);records=raw?JSON.parse(raw):backupFallback}catch(e){records=backupFallback}
-try{bodyRecords=JSON.parse(localStorage.getItem(BODYKEY)||"{}")}catch(e){bodyRecords={}}
+try{const raw=localStorage.getItem(KEY);const saved=raw?JSON.parse(raw):{};records={...backupFallback,...saved}}catch(e){records={...backupFallback}}
+try{const savedBody=JSON.parse(localStorage.getItem(BODYKEY)||"{}")||{};bodyRecords={...bodyFallback,...savedBody}}catch(e){bodyRecords={...bodyFallback}}
+// Persist the merged backup immediately so it survives reloads.
+try{localStorage.setItem(KEY,JSON.stringify(records));localStorage.setItem(BODYKEY,JSON.stringify(bodyRecords))}catch(e){}
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0"),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 let selected=new Date();selected.setHours(12,0,0,0);let shown=new Date(selected.getFullYear(),selected.getMonth(),1);let reportStart=new Date(selected);reportStart.setDate(reportStart.getDate()-reportStart.getDay());reportStart.setHours(12,0,0,0);let reportMonth=new Date(selected.getFullYear(),selected.getMonth(),1);
 function save(){localStorage.setItem(KEY,JSON.stringify(records));localStorage.setItem(BODYKEY,JSON.stringify(bodyRecords))}
@@ -129,7 +133,7 @@ $("weekPrev").onclick=()=>{reportStart.setDate(reportStart.getDate()-7);renderRe
 $("reportPrev").onclick=()=>{reportMonth=new Date(reportMonth.getFullYear(),reportMonth.getMonth()-1,1);renderReport()};$("reportNext").onclick=()=>{reportMonth=new Date(reportMonth.getFullYear(),reportMonth.getMonth()+1,1);renderReport()};
 $("bodyDate").value=key(new Date());$("saveBody").onclick=()=>{let d=$("bodyDate").value,w=$("weight").value,wa=$("waist").value;if(!d||(!w&&!wa)){alert("測定日と、体重またはウエストのどちらかを入力してください。");return}bodyRecords[d]={...(w?{weight:Number(w)}:{}),...(wa?{waist:Number(wa)}:{})};save();$("weight").value="";$("waist").value="";renderBody();alert("測定記録を保存しました。")};$("clearBody").onclick=()=>{$("weight").value="";$("waist").value=""};
 $("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({records,bodyRecords,version:2},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="karada-record-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$("importBtn").onclick=()=>$("fileInput").click();$("fileInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let r=data.records||data;if(!r||typeof r!=="object"||Array.isArray(r))throw Error();records={...records,...r};if(data.bodyRecords)bodyRecords={...bodyRecords,...data.bodyRecords};save();renderAll();alert("バックアップを復元しました。")}catch(err){alert("ファイルを読み込めませんでした。")}e.target.value=""};
+$("fileInput").onchange=e=>{let f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{let data=JSON.parse(String(reader.result||""));let r=data.records||data;if(!r||typeof r!=="object"||Array.isArray(r))throw Error("invalid records");records={...records,...r};if(data.bodyRecords&&typeof data.bodyRecords==="object")bodyRecords={...bodyRecords,...data.bodyRecords};save();renderAll();alert("バックアップを復元しました。")}catch(err){alert("ファイルを読み込めませんでした。JSON形式のバックアップを選んでください。")}e.target.value=""};reader.onerror=()=>{alert("ファイルを読み込めませんでした。");e.target.value=""};reader.readAsText(f)};
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 renderAll();
 </script></body></html>
